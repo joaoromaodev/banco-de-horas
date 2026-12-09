@@ -1,6 +1,6 @@
 // Contrato de /api/inicio-cliente: só o cliente, só a empresa da própria sessão,
 // e cada fonte falha sozinha. Leituras simuladas; o que se testa é a decisão da rota.
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 import type { Sessao } from '@/lib/auth';
 
@@ -35,6 +35,10 @@ const { GET } = await import('@/app/api/inicio-cliente/route');
 const chamar = (qs = '') => GET(new NextRequest(`http://localhost/api/inicio-cliente${qs}`));
 
 describe('GET /api/inicio-cliente', () => {
+  // Os meses simulados (out/nov de 2026) só fazem sentido com "hoje" em novembro;
+  // sem relógio fixo o bloco "movimento" aparece a partir de dezembro.
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-11-15T15:00:00Z')); });
+  afterEach(() => { vi.useRealTimers(); });
   beforeEach(() => { sessaoAtual = null; empresasPedidas.length = 0; vi.clearAllMocks(); vi.spyOn(console, 'error').mockImplementation(() => {}); });
 
   it('sem sessão: 401; contabilidade e cliente sem escritório: 403', async () => {

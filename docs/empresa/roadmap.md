@@ -225,6 +225,11 @@ seguem com o commit antigo já substituído); migrações 0000–0037 iguais no 
 (próximo livre **0038**); CI e Vercel verdes em `3d0ad4a`. Produção: `/` → `/conheca`,
 `/conheca`, `/login`, `/termos`, `/privacidade` 200; `/painel`, `/caixa`, `/dp` → login;
 `/api/painel/fechamento` e `/api/cron/agenda` 401 sem sessão; funções em `gru1`.
+**Achado:** a CI do commit da revisão quebrou sem mudança de código — o teste
+`tests/inicioClienteRota.test.ts` simulava movimento de out/nov e usava a data real;
+em dezembro o bloco "Lance o movimento" passou a aparecer. Relógio do teste fixado em
+15/11/2026; 1393/1393 testes, typecheck, lint e build verdes. Deste notebook faltava o
+`unpdf` no `node_modules` (resolvido com `npm ci`).
 
 ## Sprint 19 — Planejada (começa na retomada)
 
