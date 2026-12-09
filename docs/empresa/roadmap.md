@@ -4,7 +4,7 @@
 > (arquivos diferentes) que rodam em paralelo, uma sessão por frente. Ao terminar uma
 > frente, marque aqui e anote a branch.
 
-Última atualização: **30/11/2026**
+Última atualização: **09/12/2026**
 
 ## Sprint 1 — Fundação SaaS (✅ concluída e publicada em 21/11/2026)
 
@@ -217,6 +217,14 @@ verdes em `13d7558`. Produção: `/` → `/conheca`, `/conheca`, `/login`, `/ter
 `/privacidade` 200; `/painel`, `/caixa`, `/dp` → login; APIs 401 sem sessão
 (`/api/cron/agenda` também — `CRON_SECRET` ativo, os pedidos mensais de 1º/12 saem
 pelo cron); funções em `gru1`.
+
+**Revisão semanal automática (09/12/2026):** pausa mantida (3ª semana) — nenhum sinal
+de retomada do João desde 22/11; a Sprint 19 segue pronta para abrir. Nenhuma branch
+com commit fora da `main` no GitHub (as locais `cobranca-118569` e `ponto-postgres-8196ff`
+seguem com o commit antigo já substituído); migrações 0000–0037 iguais no remoto
+(próximo livre **0038**); CI e Vercel verdes em `3d0ad4a`. Produção: `/` → `/conheca`,
+`/conheca`, `/login`, `/termos`, `/privacidade` 200; `/painel`, `/caixa`, `/dp` → login;
+`/api/painel/fechamento` e `/api/cron/agenda` 401 sem sessão; funções em `gru1`.
 
 ## Sprint 19 — Planejada (começa na retomada)
 
